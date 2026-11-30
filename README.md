@@ -8,9 +8,9 @@ laptop's from its public GitHub copy ([ATC-192](https://openproject.home.romaine
 this repo is [AVATARS-3](https://openproject.home.romaine.life/wp/AVATARS-3), its releases
 [AVATARS-6](https://openproject.home.romaine.life/wp/AVATARS-6)).
 
-- Forgejo, https://forgejo.romaine.life/nelsong6/avatar-pack, is the source: pull requests,
+- Forgejo, <https://forgejo.romaine.life/nelsong6/avatar-pack>, is the source: pull requests,
   CI and releases are here, and merge-queue lands them.
-- GitHub, https://github.com/nelsong6/avatar-pack, is a public copy that a Forgejo push
+- GitHub, <https://github.com/nelsong6/avatar-pack>, is a public copy that a Forgejo push
   mirror updates on every commit and release. It exists only for the work laptops, which
   can't reach home's services (ATC-192). Nothing is ever changed on GitHub directly.
 
@@ -69,7 +69,7 @@ and tests `cmd/check` itself:
 
 Run them locally (four cores, as CI does):
 
-```
+```sh
 GOMAXPROCS=4 go test -p 4 ./...
 GOMAXPROCS=4 go run ./cmd/check -base origin/main
 ```
