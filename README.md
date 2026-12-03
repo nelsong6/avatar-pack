@@ -54,9 +54,11 @@ here on this repo is the library: a change to it is a pull request.
 
 ## The rules
 
-CI (`cmd/check`, in `.forgejo/workflows/ci.yml`) holds every pull request to them, comparing
-with the `main` it is based on; the go suite (pipeline-templates' `fleet.json`) formats, vets
-and tests `cmd/check` itself:
+CI (the checker, a Rust program in `src/`, run by `.forgejo/workflows/ci.yml`) holds every pull
+request to them, comparing with the `main` it is based on; the rust suite (the repository's
+`ci-rust` topic) formats, lints and tests the checker itself. It was Go until
+[ATT-62](https://openproject.home.romaine.life/wp/ATT-62) moved it to Rust, with the same rules,
+messages and exit codes:
 
 - An id's picture never changes. at-claude caches pictures by id forever, so an id already on
   `main` keeps its `sha256` and its `crop`. A changed picture, or a re-centred one, is a new id.
@@ -67,12 +69,16 @@ and tests `cmd/check` itself:
   without them, since loading it would mark every avatar of that kind it holds deleted.
 - Every file in `originals/` is listed, so a removed avatar takes its picture with it.
 
-Run them locally (four cores, as CI does):
+Run them locally (four jobs at most, as CI does):
 
 ```sh
-GOMAXPROCS=4 go test -p 4 ./...
-GOMAXPROCS=4 go run ./cmd/check -base origin/main
+cargo test --locked -j 4
+cargo run --locked -j 4 -- -base origin/main
 ```
+
+`check [-base <git revision>] [pack folder]` prints `pack is good: ...` and exits 0, or each
+problem and their count on stderr and exits 1; a `-base` revision git can't read exits 2, and
+one with no `pack.json` has nothing to compare.
 
 ## Changing the library
 

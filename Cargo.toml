@@ -1,0 +1,23 @@
+[package]
+name = "avatar-pack"
+version = "0.1.0"
+edition = "2024"
+description = "The pack's checker: holds pack.json and originals/ to format 1's rules (README, The rules)."
+repository = "https://forgejo.romaine.life/nelsong6/avatar-pack"
+publish = false
+
+[[bin]]
+name = "check"
+path = "src/main.rs"
+
+[dependencies]
+png = "0.18.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["raw_value"] }
+sha2 = "0.11.0"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+# A worktree sits inside the main checkout: this keeps cargo from looking up into it.
+[workspace]
