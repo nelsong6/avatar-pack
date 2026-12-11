@@ -1,7 +1,7 @@
 # avatar-pack
 
 The household's avatar library as a versioned pack: every picture the avatars service deals
-to at-claude sessions, with its name, handles and crop. The pictures are not built into the
+to claude-harness sessions, with its name, handles and crop. The pictures are not built into the
 service. Each ecosystem (home, and each work laptop on its own) runs the same avatars service,
 and every one of them loads this pack by itself: home's from its releases on Forgejo, each work
 laptop's from its public GitHub copy ([ATC-192](https://openproject.home.romaine.life/wp/ATC-192);
@@ -41,7 +41,7 @@ here on this repo is the library: a change to it is a pull request.
 
 - `kind` is `agent` (Claude's messages), `system` (system events), `personal` (Nelson's
   own, never dealt; at most one) or `reviewer` (the architecture reviewer's, beside a
-  review's end in at-claude, ATC-205; never dealt; at most one).
+  review's end in claude-harness, ATC-205; never dealt; at most one).
 - `handles` are an agent's gamertag names (`pensive-raptor`): lowercase letters and digits,
   at least one for every agent.
 - `crop` is where the 512x512 circle sits on the original, as the service stores it: the
@@ -60,7 +60,7 @@ request to them, comparing with the `main` it is based on; the rust suite (the r
 [ATT-62](https://openproject.home.romaine.life/wp/ATT-62) moved it to Rust, with the same rules,
 messages and exit codes:
 
-- An id's picture never changes. at-claude caches pictures by id forever, so an id already on
+- An id's picture never changes. claude-harness caches pictures by id forever, so an id already on
   `main` keeps its `sha256` and its `crop`. A changed picture, or a re-centred one, is a new id.
 - `format` is 1; ids are unique, 1 to 100 letters, digits, `-` and `_` (they go in URLs); every listed file
   exists, matches its `sha256` and decodes as PNG; kinds are agent, system, personal or reviewer,
